@@ -1,0 +1,11 @@
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+__notebook_source__.ipynb
+
+paysim.csv
+*.parquet
+*.joblib
+*.ubj
