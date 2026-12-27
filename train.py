@@ -36,7 +36,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
 def make_preprocessor(X_train: pd.DataFrame) -> ColumnTransformer:
     binary_cols = [
         col for col in X_train.select_dtypes(include=[np.number]).columns
-        if set(X_train[col].dropna().unique().issubset({0,1}))
+        if set(X_train[col].dropna().unique()).issubset({0,1})
     ]
     numeric_cols = [
         col for col in X_train.select_dtypes(include=[np.number]).columns
