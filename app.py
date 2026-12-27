@@ -77,6 +77,9 @@ def build_feature_df(raw_data:dict) -> pd.DataFrame:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
 
+    if "hour_of_day" not in df.columns and "step" in df.columns:
+        df["hour_of_day"] = (df["step"] % 24).astype(int)
+
     if "sender_balance_error" not in df.columns and {"oldbalanceOrg", "newbalanceOrig", "amount"}.issubset(df.columns):
         df["sender_balance_error"] = df["oldbalanceOrg"] - df["newbalanceOrig"] - df["amount"]
 

@@ -74,10 +74,12 @@ def evaluate_predictions(y_true: pd.Series, y_prob: np.ndarray, threshold: float
     print("Confusion Matrix:\n", confusion_matrix(y_true, y_pred))
 
 
-def main(parquet_path: str = "paysim.parquet") -> None:
-    raw_df = pd.read_parquet(parquet_path)
+def main(csv_path: str = "paysim.csv", chunksize: int = 500_000) -> None:
+    chunks = []
+    for chunk in pd.read_csv(csv_path, chunksize=chunksize, low_memory=False):
+        chunks.append(chunk)
+    raw_df = pd.concat(chunks, ignore_index=True)
     clean_df = build_features(raw_df)
-
     X = clean_df.drop(columns=["isFraud"])
     y = clean_df["isFraud"]
 
